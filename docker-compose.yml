@@ -6,10 +6,13 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
       DEBUG: "true"
-    command: ["start-dev", "--http-port=8081"]
+    command: [ "start-dev", "--http-port=8080" ]
     ports:
       - "8081:8080"
       - "8787:8787"  # JDWP port
     volumes:
+      - keycloak_data:/opt/keycloak/data
       - ./target/kc-2fa-selector-1.0-SNAPSHOT.jar:/opt/keycloak/providers/kc-2fa-selector.jar:ro
       - ./src/main/resources/theme:/opt/keycloak/themes:ro
+volumes:
+  keycloak_data: { } # only for survive recreation and not lose the realm config getInsured

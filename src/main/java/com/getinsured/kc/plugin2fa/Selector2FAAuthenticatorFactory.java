@@ -1,8 +1,6 @@
 package com.getinsured.kc.plugin2fa;
 
 import java.util.List;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantLock;
 
 import org.keycloak.Config;
 import org.keycloak.authentication.Authenticator;
@@ -20,13 +18,20 @@ public class Selector2FAAuthenticatorFactory implements AuthenticatorFactory {
   public static final String TAG = "selector-2fa-authenticator-factory";
 
   @Override
-  public String getDisplayType() {
-    return "Select 2FA Method"; // (TOPT/WebAuthn)
+  public String getId() {
+    return TAG;
   }
 
   @Override
+  public String getDisplayType() {
+    return "Select 2FA Method (TOTP/WebAuthn)";
+  }
+
+
+
+  @Override
   public String getReferenceCategory() {
-    return "";
+    return null;
   }
 
   @Override
@@ -36,11 +41,11 @@ public class Selector2FAAuthenticatorFactory implements AuthenticatorFactory {
 
   @Override
   public AuthenticationExecutionModel.Requirement[] getRequirementChoices() {
+    //TODO check Requirement implications
     return new AuthenticationExecutionModel.Requirement[] {
-        //TODO check Requirement implications
         AuthenticationExecutionModel.Requirement.REQUIRED,
-        AuthenticationExecutionModel.Requirement.ALTERNATIVE,
-        AuthenticationExecutionModel.Requirement.DISABLED };
+        AuthenticationExecutionModel.Requirement.DISABLED
+    };
   }
 
   @Override
@@ -50,7 +55,7 @@ public class Selector2FAAuthenticatorFactory implements AuthenticatorFactory {
 
   @Override
   public String getHelpText() {
-    return "Show 2FA Selector page.";
+    return "Shows a TOTP vs WebAuthn choice if user has 'authentication-attribute'.";
   }
 
   @Override
@@ -73,10 +78,5 @@ public class Selector2FAAuthenticatorFactory implements AuthenticatorFactory {
 
   @Override
   public void close() {
-  }
-
-  @Override
-  public String getId() {
-    return "";
   }
 }
