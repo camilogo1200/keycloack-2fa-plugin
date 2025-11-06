@@ -1,0 +1,15 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.2
+    container_name: kc-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      DEBUG: "true"
+    command: ["start-dev", "--http-port=8081"]
+    ports:
+      - "8081:8080"
+      - "8787:8787"  # JDWP port
+    volumes:
+      - ./target/kc-2fa-selector-1.0-SNAPSHOT.jar:/opt/keycloak/providers/kc-2fa-selector.jar:ro
+      - ./src/main/resources/theme:/opt/keycloak/themes:ro
